@@ -11,21 +11,21 @@ This is the script for our ~20-minute video, one part per presenter. It is gener
 
 | Part | Who | Slides | Notebook | Target | Script length |
 |---|---|---|---|---|---|
-| 1 · Task and data | [Name 1] | 1–8 | Sections 1–2 | ~5.5 min | 732 words ≈ 5:38 |
-| 2 · Models | [Name 2] | 9–14 | Section 3 | ~5 min | 588 words ≈ 4:31 |
-| 3 · Evaluation and results | [Name 3] | 15–22 | Section 4 | ~6 min | 823 words ≈ 6:20 |
-| 4 · Related work and conclusions | [Name 4] | 23–27 | Sections 5–6 | ~3.5 min | 458 words ≈ 3:31 |
+| 1 · Task and data | Yichen Lin | 1–8 | Sections 1–2 | ~5.5 min | 732 words ≈ 5:38 |
+| 2 · Models | Zhuo Chen | 9–14 | Section 3 | ~5 min | 588 words ≈ 4:31 |
+| 3 · Evaluation and results | Xinwei Qiang | 15–22 | Section 4 | ~6 min | 823 words ≈ 6:20 |
+| 4 · Related work and conclusions | Lingyi Kong | 23–27 | Sections 5–6 | ~3.5 min | 458 words ≈ 3:31 |
 | | | | | **~20 min** | **2601 words ≈ 20:00** |
 
 ---
 
-## [Name 1]: task and data (slides 1–8, ~5.5 min)
+## Yichen Lin: task and data (slides 1–8, ~5.5 min)
 
 > 中文要点：讲清楚要预测什么、怎么评估（全量排序）、九个模型的对比框架；再讲两个数据集、预处理（和公开文件逐条一致）、数据特点（Beauty 很稀疏），最后引出"同一天内的顺序其实是文件顺序"这个隐藏问题。
 
 **Slide 1: Title (~30 s)**
 
-Hi everyone. We are [Name 1], [Name 2], [Name 3] and [Name 4].
+Hi everyone. We are Yichen Lin, Zhuo Chen, Xinwei Qiang and Lingyi Kong.
 
 Our question is simple: when a recommender predicts what you do next, does the **order** of your past actions matter?
 
@@ -43,7 +43,7 @@ Q3: we add item information, like brand or game tags. Does it help, and for whic
 
 Q4: how real is the order signal?
 
-I cover the task and the data, [Name 2] the models, [Name 3] the results, and [Name 4] related work and our answers.
+I cover the task and the data, Zhuo Chen the models, Xinwei Qiang the results, and Lingyi Kong related work and our answers.
 
 **Slide 3: The task (~55 s)**
 
@@ -103,9 +103,9 @@ For 45 percent of Beauty users, the test item and the validation item are on the
 
 **▶ optional: notebook §2.5** The notebook shows one real user like this.
 
-[Name 3] will show what happens when we remove it. Now [Name 2] explains our models.
+Xinwei Qiang will show what happens when we remove it. Now Zhuo Chen explains our models.
 
-## [Name 2]: models (slides 9–14, ~5 min)
+## Zhuo Chen: models (slides 9–14, ~5 min)
 
 > 中文要点：讲三种训练损失（BPR / BCE / CE）、我们的模型（SASRec + 商品元数据）、各模型优缺点和参数量，然后切到 notebook §3.2 讲代码，最后讲调参、训练成本和训练曲线。
 
@@ -173,9 +173,9 @@ SASRec with BCE, in grey, learns slowly. On Beauty it needs 215 epochs, and stil
 
 Our model, in teal, keeps improving until epoch 32, and ends highest on both datasets.
 
-Now [Name 3] will show the results.
+Now Xinwei Qiang will show the results.
 
-## [Name 3]: evaluation and results (slides 15–22, ~6 min)
+## Xinwei Qiang: evaluation and results (slides 15–22, ~6 min)
 
 > 中文要点：先讲指标和 sanity check（切 notebook §4.2），再讲主结果、显著性检验、"是不是只因为模型更大"、准确率和覆盖率的取舍，最后三个稳健性检查：抽样指标会改变结论、去掉同日顺序伪影后重训、元数据对冷门商品帮助最大。
 
@@ -255,9 +255,9 @@ For items seen only 1 to 5 times, our model is 67 percent better than SASRec. Th
 
 On the right, we shuffle each test history. All models drop, more on Beauty than on Steam, so they really use order. Shuffling the order of the days hurts much more than shuffling within a day, so most of the signal is real time order.
 
-Now [Name 4] will connect this to related work.
+Now Lingyi Kong will connect this to related work.
 
-## [Name 4]: related work and conclusions (slides 23–27, ~3.5 min)
+## Lingyi Kong: related work and conclusions (slides 23–27, ~3.5 min)
 
 > 中文要点：讲前人工作和我们的关系、我们的数字和已发表数字的对比、为什么简单融合在我们的数据上有效，最后回答四个问题并说明局限。
 

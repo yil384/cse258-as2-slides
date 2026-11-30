@@ -139,10 +139,10 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
     <table>
       <thead><tr><th>Part</th><th>Presenter</th><th>Slides</th><th>Notebook</th><th>Time</th><th>What you cover</th></tr></thead>
       <tbody>
-        <tr><td><span class="dot s1"></span>1 · Task &amp; data</td><td><a href="#part-1">[Name 1]</a></td><td class="num">1–8</td><td>Sections 1–2</td><td class="num">~5.5 min</td><td>The prediction task, metrics, baselines and validity checks; where the data comes from, pre-processing, exploratory analysis, the same-day ordering artifact</td></tr>
-        <tr><td><span class="dot s2"></span>2 · Modeling</td><td><a href="#part-2">[Name 2]</a></td><td class="num">9–14</td><td>Section 3</td><td class="num">~5 min</td><td>Inputs, outputs and the three training losses; our model; trade-offs; the SASRec code walkthrough; tuning, cost and learning curves</td></tr>
-        <tr><td><span class="dot s3"></span>3 · Evaluation</td><td><a href="#part-3">[Name 3]</a></td><td class="num">15–22</td><td>Section 4</td><td class="num">~6 min</td><td>Why full ranking and NDCG@10; main results; significance tests; metadata at identical settings; accuracy vs coverage; sampled vs full metrics; the same-day shuffle; who benefits from metadata</td></tr>
-        <tr><td><span class="dot s4"></span>4 · Related work</td><td><a href="#part-4">[Name 4]</a></td><td class="num">23–27</td><td>Sections 5–6</td><td class="num">~3.5 min</td><td>Prior work on these datasets and this task; our numbers vs published ones; answers to Q1–Q4 and limitations</td></tr>
+        <tr><td><span class="dot s1"></span>1 · Task &amp; data</td><td><a href="#part-1">Yichen Lin</a></td><td class="num">1–8</td><td>Sections 1–2</td><td class="num">~5.5 min</td><td>The prediction task, metrics, baselines and validity checks; where the data comes from, pre-processing, exploratory analysis, the same-day ordering artifact</td></tr>
+        <tr><td><span class="dot s2"></span>2 · Modeling</td><td><a href="#part-2">Zhuo Chen</a></td><td class="num">9–14</td><td>Section 3</td><td class="num">~5 min</td><td>Inputs, outputs and the three training losses; our model; trade-offs; the SASRec code walkthrough; tuning, cost and learning curves</td></tr>
+        <tr><td><span class="dot s3"></span>3 · Evaluation</td><td><a href="#part-3">Xinwei Qiang</a></td><td class="num">15–22</td><td>Section 4</td><td class="num">~6 min</td><td>Why full ranking and NDCG@10; main results; significance tests; metadata at identical settings; accuracy vs coverage; sampled vs full metrics; the same-day shuffle; who benefits from metadata</td></tr>
+        <tr><td><span class="dot s4"></span>4 · Related work</td><td><a href="#part-4">Lingyi Kong</a></td><td class="num">23–27</td><td>Sections 5–6</td><td class="num">~3.5 min</td><td>Prior work on these datasets and this task; our numbers vs published ones; answers to Q1–Q4 and limitations</td></tr>
       </tbody>
     </table>
   </div>
@@ -205,12 +205,12 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
   <h2 id="notes-h">Script</h2>
   <p class="muted"><span style="color:var(--accent);font-weight:700">▶</span> marks a moment to show the notebook: click the ▶ Notebook badge on the slide, or the ▶ cue in the presenter window ("optional" ones can be skipped). <b>[CLICK]</b> means press → once. The Chinese line under each heading is a one-sentence summary of the part. The same script is in the presenter window (<code>P</code>) and in <code>speaker_notes.md</code>.</p>
   <div class="notes">
-<h3 id="part-1">[Name 1]: task and data (slides 1–8, ~5.5 min)</h3>
+<h3 id="part-1">Yichen Lin: task and data (slides 1–8, ~5.5 min)</h3>
 <blockquote>
 <p>中文要点：讲清楚要预测什么、怎么评估（全量排序）、九个模型的对比框架；再讲两个数据集、预处理（和公开文件逐条一致）、数据特点（Beauty 很稀疏），最后引出"同一天内的顺序其实是文件顺序"这个隐藏问题。</p>
 </blockquote>
 <h4>Slide 1: Title (~30 s)</h4>
-<p>Hi everyone. We are [Name 1], [Name 2], [Name 3] and [Name 4].</p>
+<p>Hi everyone. We are Yichen Lin, Zhuo Chen, Xinwei Qiang and Lingyi Kong.</p>
 <p>Our question is simple: when a recommender predicts what you do next, does the <strong>order</strong> of your past actions matter?</p>
 <p>We study it on Steam games and Amazon Beauty products. All our code is in our notebook, workbook.html, and we will switch to it a few times.</p>
 <h4>Slide 2: Four questions (~35 s)</h4>
@@ -219,7 +219,7 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <p>Q2: how much does SASRec's training loss matter?</p>
 <p>Q3: we add item information, like brand or game tags. Does it help, and for which items?</p>
 <p>Q4: how real is the order signal?</p>
-<p>I cover the task and the data, [Name 2] the models, [Name 3] the results, and [Name 4] related work and our answers.</p>
+<p>I cover the task and the data, Zhuo Chen the models, Xinwei Qiang the results, and Lingyi Kong related work and our answers.</p>
 <h4>Slide 3: The task (~55 s)</h4>
 <p>For each user, we have their history in time order, and we predict the next item. The model scores every item, and we recommend the top 10.</p>
 <p>As in the SASRec paper, the last item of each user is for testing, the one before it is for validation, and the rest is for training.</p>
@@ -249,8 +249,8 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <p>On Beauty, 83 percent of users have two or more items on the same day. Inside a day, the order is always increasing item id. That is just the order of the raw file.</p>
 <p>For 45 percent of Beauty users, the test item and the validation item are on the same day. So the "next" item is chosen by the file, not by the user. On Steam, this is much rarer.</p>
 <p><strong><span class="cue" title="Switch the screen share to workbook.html">▶</span> optional: notebook §2.5</strong> The notebook shows one real user like this.</p>
-<p>[Name 3] will show what happens when we remove it. Now [Name 2] explains our models.</p>
-<h3 id="part-2">[Name 2]: models (slides 9–14, ~5 min)</h3>
+<p>Xinwei Qiang will show what happens when we remove it. Now Zhuo Chen explains our models.</p>
+<h3 id="part-2">Zhuo Chen: models (slides 9–14, ~5 min)</h3>
 <blockquote>
 <p>中文要点：讲三种训练损失（BPR / BCE / CE）、我们的模型（SASRec + 商品元数据）、各模型优缺点和参数量，然后切到 notebook §3.2 讲代码，最后讲调参、训练成本和训练曲线。</p>
 </blockquote>
@@ -286,8 +286,8 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <p>SASRec with CE, in dark blue, peaks after only 16 to 18 epochs.</p>
 <p>SASRec with BCE, in grey, learns slowly. On Beauty it needs 215 epochs, and still reaches only about half of CE's score. One random negative is a weak signal.</p>
 <p>Our model, in teal, keeps improving until epoch 32, and ends highest on both datasets.</p>
-<p>Now [Name 3] will show the results.</p>
-<h3 id="part-3">[Name 3]: evaluation and results (slides 15–22, ~6 min)</h3>
+<p>Now Xinwei Qiang will show the results.</p>
+<h3 id="part-3">Xinwei Qiang: evaluation and results (slides 15–22, ~6 min)</h3>
 <blockquote>
 <p>中文要点：先讲指标和 sanity check（切 notebook §4.2），再讲主结果、显著性检验、"是不是只因为模型更大"、准确率和覆盖率的取舍，最后三个稳健性检查：抽样指标会改变结论、去掉同日顺序伪影后重训、元数据对冷门商品帮助最大。</p>
 </blockquote>
@@ -329,8 +329,8 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <p>Who benefits from metadata? We group Beauty test users by how often their test item appears in training, over three seeds.</p>
 <p>For items seen only 1 to 5 times, our model is 67 percent better than SASRec. The gain shrinks for more popular items, and for the most popular it is slightly negative. Items never seen in training score zero for every model.</p>
 <p>On the right, we shuffle each test history. All models drop, more on Beauty than on Steam, so they really use order. Shuffling the order of the days hurts much more than shuffling within a day, so most of the signal is real time order.</p>
-<p>Now [Name 4] will connect this to related work.</p>
-<h3 id="part-4">[Name 4]: related work and conclusions (slides 23–27, ~3.5 min)</h3>
+<p>Now Lingyi Kong will connect this to related work.</p>
+<h3 id="part-4">Lingyi Kong: related work and conclusions (slides 23–27, ~3.5 min)</h3>
 <blockquote>
 <p>中文要点：讲前人工作和我们的关系、我们的数字和已发表数字的对比、为什么简单融合在我们的数据上有效，最后回答四个问题并说明局限。</p>
 </blockquote>
