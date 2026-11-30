@@ -598,7 +598,7 @@ body.fs #bar:hover, body.fs #bar:focus-within { opacity: 1; }
   <div class="notes"><p>The two datasets are very different.</p>
     <p>On the left: on Steam, the top 1 percent of games get 29 percent of all interactions. Beauty is spread over many more products.</p>
     <p>On the right: two thirds of Beauty products have fewer than five interactions. On Steam, less than 8 percent. A Steam game has 282 interactions on average, a Beauty product only about 7. And almost 10 percent of Beauty test items never appear in training.</p>
-    <p><span class="nbk">▶ click: notebook §2.3</span> The notebook has more plots: history lengths, popularity and activity over time. <span class="nbk">◀ back to the slides</span></p>
+    <p><span class="nbk">▶ click: notebook §2.3</span> The green box lists the outputs: a summary table, then plots of history lengths, popularity, activity over time and time gaps. <span class="nbk">◀ back to the slides</span></p>
     <p>So on Beauty, many item embeddings will be poorly trained. That is why we add metadata: a rare product can borrow from products of the same brand or category.</p>
   </div>
 </section>
@@ -815,10 +815,10 @@ body.fs #bar:hover, body.fs #bar:focus-within { opacity: 1; }
   </div>
   <div class="notes">
     <p>Now let me show the code. <span class="nbk">▶ click: notebook §3.2</span></p>
-    <p>This cell shows our neural model code. First, item_table. This is our metadata fusion. It is literally the ID embedding plus a projection of the averaged token embeddings. The padding item stays zero.</p>
-    <p>Next, the attention block. It is causal, so a position cannot see the future, and padding is masked.</p>
-    <p>Then seq_loss. This one if-statement is question 2: CE uses all items, BCE uses one random negative.</p>
-    <p>Finally, fit_neural does early stopping on validation NDCG at 10. We also use deterministic GPU kernels, so a re-run gives exactly the same numbers.</p>
+    <p>The green box lists four short cells. Cell 1 is item_table. This is our metadata fusion. It is literally the ID embedding plus a projection of the averaged token embeddings. The padding item stays zero.</p>
+    <p>Cell 2 is the attention. It is causal, so a position cannot see the future, and padding is masked.</p>
+    <p>Cell 3 is seq_loss. This one if-statement is question 2: CE uses all items, BCE uses one random negative.</p>
+    <p>Cell 4, fit_neural, does early stopping on validation NDCG at 10. We also use deterministic GPU kernels, so a re-run gives exactly the same numbers.</p>
     <p>We also tried two tricks for unseen items. Both were worse on validation, so they are not in the final model. <span class="nbk">◀ back to the slides</span></p>
   </div>
 </section>
@@ -899,7 +899,7 @@ body.fs #bar:hover, body.fs #bar:focus-within { opacity: 1; }
   </div>
   <div class="notes"><p>Thanks. First, what do we measure? Users see a short list, so we use top-10 metrics over the full catalogue. With 100 random negatives, even a random ranker gets HR at 10 of about 0.1. With full ranking, it gets less than 0.001.</p>
     <p>HR and NDCG can disagree: on Beauty, GRU4Rec finds the test item more often than FPMC, but ranks it lower. Users read from the top, so we select on NDCG. We skip AUC, because it rewards changes deep in the list that no user sees.</p>
-    <p><span class="nbk">▶ click: notebook §4.2</span> Here is our evaluation code. rank_counts counts the items that score higher than the test item, and the ties, with the user's own items removed. Then expected_metrics gives ties their expected value, so no model gets free credit. <span class="nbk">◀ back to the slides</span></p>
+    <p><span class="nbk">▶ click: notebook §4.2</span> Here is our evaluation code, two short cells. Cell 1, rank_counts, counts the items that score higher than the test item, and the ties, with the user's own items removed. Cell 2, expected_metrics, gives ties their expected value, so no model gets free credit. <span class="nbk">◀ back to the slides</span></p>
     <p>Sanity check: our popularity baseline under the paper's protocol gives 0.7171 on Steam, versus 0.7172 in the paper, and 0.4005 versus 0.4003 on Beauty. So our protocol matches.</p>
   </div>
 </section>
@@ -1471,7 +1471,7 @@ var PARTS = { 1: "Part 1 · Task & data", 2: "Part 2 · Models", 3: "Part 3 · E
   }
 
   /* ---------- notebook jumps: ▶ Notebook §x opens workbook.html at that section, inside this window ---------- */
-  var NBMAP = /*NBMAP*/{"2.3": "2.3-Exploratory-analysis", "2.5": "2.5-A-hidden-artifact:-how-same-day-ties-are-ordered", "3.2": "3.2-Models", "3.3": "3.3-Hyper-parameter-search", "4.10": "4.10-Does-the-order-of-the-history-matter-at-test-time?", "4.2": "4.2-Evaluation-code", "4.6": "4.6-Sampled-metrics-change-the-conclusions", "4.7": "4.7-How-much-of-the-%22sequential-signal%22-is-the-same-day-ordering-artifact?", "4.8": "4.8-Who-benefits?-Slices-by-history-length-and-by-item-popularity,-and-beyond-accuracy-metrics", "4.9": "4.9-Training-dynamics:-why-the-loss-matters", "5.1": "5.1-Our-numbers-next-to-published-ones"}/*/NBMAP*/;
+  var NBMAP = /*NBMAP*/{"2.3": "2.3-Exploratory-analysis", "2.5": "2.5-A-hidden-artifact:-how-same-day-ties-are-ordered", "3.2": "3.2-Code-walkthrough:-the-neural-models", "3.3": "3.3-Hyper-parameter-search", "4.10": "4.10-Does-the-order-of-the-history-matter-at-test-time?", "4.2": "4.2-Evaluation-code", "4.6": "4.6-Sampled-metrics-change-the-conclusions", "4.7": "4.7-How-much-of-the-sequential-signal-is-a-same-day-ordering-artifact?", "4.8": "4.8-Who-benefits?-Slices-by-history-length-and-by-item-popularity,-and-beyond-accuracy-metrics", "4.9": "4.9-Training-dynamics:-why-the-loss-matters", "5.1": "5.1-Our-numbers-next-to-published-ones"}/*/NBMAP*/;
   var NB_REPO = "https://github.com/yil384/cse258-as2/blob/main/team_kit/workbook.html";
   var nbov = document.getElementById("nbov"), nbFrame = document.getElementById("nb-frame"), nbPick = document.getElementById("nb-pick");
   var nbTitle = document.getElementById("nb-title"), nbTab = document.getElementById("nb-tab"), nbMsg = document.getElementById("nb-msg");
@@ -1497,12 +1497,21 @@ var PARTS = { 1: "Part 1 · Task & data", 2: "Part 2 · Models", 3: "Part 3 · E
       rq.onerror = function () { cb(null); };
     } catch (e) { cb(null); }
   }
+  function nbCurrent(text) {   /* an older workbook.html lacks the sections the slides jump to */
+    for (var k in NBMAP) if (text.indexOf('id="' + NBMAP[k] + '"') < 0) return false;
+    return true;
+  }
+  var NB_OLD = "Your saved copy of workbook.html is an older version. Please download the new one (link above) and choose it here.";
   function nbFromStore(cb) {
     nbDb(function (db) {
       if (!db) { cb(null); return; }
       try {
         var g = db.transaction("files").objectStore("files").get("workbook");
-        g.onsuccess = function () { cb(g.result ? URL.createObjectURL(g.result) : null); };
+        g.onsuccess = function () {
+          if (!g.result) { cb(null); return; }
+          g.result.text().then(function (t) { if (nbCurrent(t)) cb(URL.createObjectURL(g.result)); else cb(null, true); },
+                               function () { cb(null); });
+        };
         g.onerror = function () { cb(null); };
       } catch (e) { cb(null); }
     });
@@ -1522,10 +1531,10 @@ var PARTS = { 1: "Part 1 · Task & data", 2: "Part 2 · Models", 3: "Part 3 · E
     if (nbBase) nbShow(sec);
     else {
       nbTitle.textContent = "Notebook · " + nbName(sec);
-      nbResolve(function (base) {
+      nbResolve(function (base, stale) {
         if (nbBase) return;                       /* a file was chosen while we were looking */
         if (base) { nbBase = base; nbShow(nbWant); }
-        else { nbFrame.hidden = true; nbPick.hidden = false; nbMsg.textContent = ""; }
+        else { nbFrame.hidden = true; nbPick.hidden = false; nbMsg.textContent = stale ? NB_OLD : ""; }
       });
     }
     renderPresenter();
@@ -1547,6 +1556,10 @@ var PARTS = { 1: "Part 1 · Task & data", 2: "Part 2 · Models", 3: "Part 3 · E
     f.text().then(function (t) {
       if (t.indexOf("Does order matter?") < 0 || t.indexOf("Exploratory analysis") < 0) {
         nbMsg.textContent = "This does not look like our workbook.html. Please choose team_kit/workbook.html.";
+        return;
+      }
+      if (!nbCurrent(t)) {
+        nbMsg.textContent = "This workbook.html is an older version. Please download the new one (link above) and choose it.";
         return;
       }
       var blob = new Blob([t], { type: "text/html" });

@@ -183,7 +183,8 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
   <h2 id="record">Recording on Zoom</h2>
   <ul class="check">
     <li>Before the call, everyone opens the slides in Chrome: the web link <a href="https://yil384.github.io/cse258-as2-slides/slides.html">yil384.github.io/cse258-as2-slides/slides.html</a>, or <code>team_kit/slides.html</code> from your copy of the private repository. Add <code>?names=A,B,C,D</code> to the address to show our names on the slides.</li>
-    <li>Notebook jumps: on the web link, the notebook is not public, so the first time you click a ▶ Notebook badge you choose your copy of <code>workbook.html</code> once (download it from <a href="https://github.com/yil384/cse258-as2/blob/main/team_kit/workbook.html">the private repository</a> with the ↓ button). The browser remembers it. The local <code>team_kit/slides.html</code> opens the notebook next to it directly. Try one jump before recording.</li>
+    <li>Notebook jumps: on the web link, the notebook is not public, so the first time you click a ▶ Notebook badge you choose your copy of <code>workbook.html</code> once (download it from <a href="https://github.com/yil384/cse258-as2/blob/main/team_kit/workbook.html">the private repository</a> with the ↓ button). The browser remembers it. The local <code>team_kit/slides.html</code> opens the notebook next to it directly. Try one jump before recording. <b>The notebook was shortened on Nov 30:</b> if you saved a copy earlier, the slides will say it is out of date; download it again and choose it once more.</li>
+    <li>In the notebook, each ▶ walk-through stop (§2.3, §3.2, §4.2) starts with a green box listing what to show, in order; the code cells below it are numbered the same way. Every section also says which slide it belongs to ("▷ In the video: slide …").</li>
     <li>In the slides, press <code>P</code>: a small presenter window opens with your script, the next slide and two timers. In Zoom, share <b>only the slides window</b> (not the whole screen), so the script is not in the video. ← / → work in either window.</li>
     <li><b>[CLICK]</b> in the script means press → once; a box appears on the slide. The slide counter shows how many builds are left (for example 3/29 · 0/1).</li>
     <li>Host: allow everyone to share (Share Screen ▸ Advanced Sharing Options ▸ All Participants). Each presenter shares their own browser window during their part.</li>
@@ -237,11 +238,11 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <p>We rebuilt the exact benchmark files from the raw data: the same filter, the same ids, and the same order.</p>
 <p>The filter keeps users and items with at least five interactions. The chart shows what survives: about half of Steam's interactions, but only a fifth of Beauty's, and only 4 percent of Beauty users.</p>
 <p>In the end, every user sequence matches the released files, on both datasets. So our numbers compare directly with published ones.</p>
-<h4>Slide 7: Exploratory analysis (~55 s)</h4>
+<h4>Slide 7: Exploratory analysis (~60 s)</h4>
 <p>The two datasets are very different.</p>
 <p>On the left: on Steam, the top 1 percent of games get 29 percent of all interactions. Beauty is spread over many more products.</p>
 <p>On the right: two thirds of Beauty products have fewer than five interactions. On Steam, less than 8 percent. A Steam game has 282 interactions on average, a Beauty product only about 7. And almost 10 percent of Beauty test items never appear in training.</p>
-<p><strong><span class="cue" title="Switch the screen share to workbook.html">▶</span> click: notebook §2.3</strong> The notebook has more plots: history lengths, popularity and activity over time. <strong>◀ back to the slides</strong></p>
+<p><strong><span class="cue" title="Switch the screen share to workbook.html">▶</span> click: notebook §2.3</strong> The green box lists the outputs: a summary table, then plots of history lengths, popularity, activity over time and time gaps. <strong>◀ back to the slides</strong></p>
 <p>So on Beauty, many item embeddings will be poorly trained. That is why we add metadata: a rare product can borrow from products of the same brand or category.</p>
 <h4>Slide 8: A hidden artifact: same-day order (~50 s)</h4>
 <p>We also found a hidden problem. Timestamps only have the day, not the hour.</p>
@@ -269,12 +270,12 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <p>First, counting models need no training and are easy to explain, but they ignore order. The Markov chain and FPMC see only the last item.</p>
 <p>Second, SASRec reads the whole history with attention, but how well it learns depends on the loss.</p>
 <p>Third, size. BPR-MF and FPMC are the biggest, with over 200 million parameters, because they store one vector per user. Our model has 34 million. Its costs: more parameters than SASRec, slower training, and it needs side information.</p>
-<h4>Slide 12: Code walkthrough (~55 s)</h4>
+<h4>Slide 12: Code walkthrough (~60 s)</h4>
 <p>Now let me show the code. <strong><span class="cue" title="Switch the screen share to workbook.html">▶</span> click: notebook §3.2</strong></p>
-<p>This cell shows our neural model code. First, item_table. This is our metadata fusion. It is literally the ID embedding plus a projection of the averaged token embeddings. The padding item stays zero.</p>
-<p>Next, the attention block. It is causal, so a position cannot see the future, and padding is masked.</p>
-<p>Then seq_loss. This one if-statement is question 2: CE uses all items, BCE uses one random negative.</p>
-<p>Finally, fit_neural does early stopping on validation NDCG at 10. We also use deterministic GPU kernels, so a re-run gives exactly the same numbers.</p>
+<p>The green box lists four short cells. Cell 1 is item_table. This is our metadata fusion. It is literally the ID embedding plus a projection of the averaged token embeddings. The padding item stays zero.</p>
+<p>Cell 2 is the attention. It is causal, so a position cannot see the future, and padding is masked.</p>
+<p>Cell 3 is seq_loss. This one if-statement is question 2: CE uses all items, BCE uses one random negative.</p>
+<p>Cell 4, fit_neural, does early stopping on validation NDCG at 10. We also use deterministic GPU kernels, so a re-run gives exactly the same numbers.</p>
 <p>We also tried two tricks for unseen items. Both were worse on validation, so they are not in the final model. <strong>◀ back to the slides</strong></p>
 <h4>Slide 13: Tuning and cost (~40 s)</h4>
 <p>How did we tune? This chart shows every setting we tried on Beauty. Each ring is one setting; the filled dot is the one we kept.</p>
@@ -290,10 +291,10 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--ru
 <blockquote>
 <p>中文要点：先讲指标和 sanity check（切 notebook §4.2），再讲主结果、显著性检验、"是不是只因为模型更大"、准确率和覆盖率的取舍，最后三个稳健性检查：抽样指标会改变结论、去掉同日顺序伪影后重训、元数据对冷门商品帮助最大。</p>
 </blockquote>
-<h4>Slide 15: Metrics and a sanity check (~70 s)</h4>
+<h4>Slide 15: Metrics and a sanity check (~75 s)</h4>
 <p>Thanks. First, what do we measure? Users see a short list, so we use top-10 metrics over the full catalogue. With 100 random negatives, even a random ranker gets HR at 10 of about 0.1. With full ranking, it gets less than 0.001.</p>
 <p>HR and NDCG can disagree: on Beauty, GRU4Rec finds the test item more often than FPMC, but ranks it lower. Users read from the top, so we select on NDCG. We skip AUC, because it rewards changes deep in the list that no user sees.</p>
-<p><strong><span class="cue" title="Switch the screen share to workbook.html">▶</span> click: notebook §4.2</strong> Here is our evaluation code. rank_counts counts the items that score higher than the test item, and the ties, with the user's own items removed. Then expected_metrics gives ties their expected value, so no model gets free credit. <strong>◀ back to the slides</strong></p>
+<p><strong><span class="cue" title="Switch the screen share to workbook.html">▶</span> click: notebook §4.2</strong> Here is our evaluation code, two short cells. Cell 1, rank_counts, counts the items that score higher than the test item, and the ties, with the user's own items removed. Cell 2, expected_metrics, gives ties their expected value, so no model gets free credit. <strong>◀ back to the slides</strong></p>
 <p>Sanity check: our popularity baseline under the paper's protocol gives 0.7171 on Steam, versus 0.7172 in the paper, and 0.4005 versus 0.4003 on Beauty. So our protocol matches.</p>
 <h4>Slide 16: Main results (~40 s)</h4>
 <p>Here are the main results: NDCG at 10 on the test set, averaged over three seeds.</p>

@@ -11,11 +11,11 @@ This is the script for our ~20-minute video, one part per presenter. It is gener
 
 | Part | Who | Slides | Notebook | Target | Script length |
 |---|---|---|---|---|---|
-| 1 · Task and data | [Name 1] | 1–8 | Sections 1–2 | ~5.5 min | 723 words ≈ 5:34 |
-| 2 · Models | [Name 2] | 9–14 | Section 3 | ~5 min | 582 words ≈ 4:29 |
-| 3 · Evaluation and results | [Name 3] | 15–22 | Section 4 | ~6 min | 817 words ≈ 6:17 |
+| 1 · Task and data | [Name 1] | 1–8 | Sections 1–2 | ~5.5 min | 732 words ≈ 5:38 |
+| 2 · Models | [Name 2] | 9–14 | Section 3 | ~5 min | 588 words ≈ 4:31 |
+| 3 · Evaluation and results | [Name 3] | 15–22 | Section 4 | ~6 min | 823 words ≈ 6:20 |
 | 4 · Related work and conclusions | [Name 4] | 23–27 | Sections 5–6 | ~3.5 min | 458 words ≈ 3:31 |
-| | | | | **~20 min** | **2580 words ≈ 19:51** |
+| | | | | **~20 min** | **2601 words ≈ 20:00** |
 
 ---
 
@@ -81,7 +81,7 @@ The filter keeps users and items with at least five interactions. The chart show
 
 In the end, every user sequence matches the released files, on both datasets. So our numbers compare directly with published ones.
 
-**Slide 7: Exploratory analysis (~55 s)**
+**Slide 7: Exploratory analysis (~60 s)**
 
 The two datasets are very different.
 
@@ -89,7 +89,7 @@ On the left: on Steam, the top 1 percent of games get 29 percent of all interact
 
 On the right: two thirds of Beauty products have fewer than five interactions. On Steam, less than 8 percent. A Steam game has 282 interactions on average, a Beauty product only about 7. And almost 10 percent of Beauty test items never appear in training.
 
-**▶ click: notebook §2.3** The notebook has more plots: history lengths, popularity and activity over time. **◀ back to the slides**
+**▶ click: notebook §2.3** The green box lists the outputs: a summary table, then plots of history lengths, popularity, activity over time and time gaps. **◀ back to the slides**
 
 So on Beauty, many item embeddings will be poorly trained. That is why we add metadata: a rare product can borrow from products of the same brand or category.
 
@@ -141,17 +141,17 @@ Second, SASRec reads the whole history with attention, but how well it learns de
 
 Third, size. BPR-MF and FPMC are the biggest, with over 200 million parameters, because they store one vector per user. Our model has 34 million. Its costs: more parameters than SASRec, slower training, and it needs side information.
 
-**Slide 12: Code walkthrough (~55 s)**
+**Slide 12: Code walkthrough (~60 s)**
 
 Now let me show the code. **▶ click: notebook §3.2**
 
-This cell shows our neural model code. First, item_table. This is our metadata fusion. It is literally the ID embedding plus a projection of the averaged token embeddings. The padding item stays zero.
+The green box lists four short cells. Cell 1 is item_table. This is our metadata fusion. It is literally the ID embedding plus a projection of the averaged token embeddings. The padding item stays zero.
 
-Next, the attention block. It is causal, so a position cannot see the future, and padding is masked.
+Cell 2 is the attention. It is causal, so a position cannot see the future, and padding is masked.
 
-Then seq_loss. This one if-statement is question 2: CE uses all items, BCE uses one random negative.
+Cell 3 is seq_loss. This one if-statement is question 2: CE uses all items, BCE uses one random negative.
 
-Finally, fit_neural does early stopping on validation NDCG at 10. We also use deterministic GPU kernels, so a re-run gives exactly the same numbers.
+Cell 4, fit_neural, does early stopping on validation NDCG at 10. We also use deterministic GPU kernels, so a re-run gives exactly the same numbers.
 
 We also tried two tricks for unseen items. Both were worse on validation, so they are not in the final model. **◀ back to the slides**
 
@@ -179,13 +179,13 @@ Now [Name 3] will show the results.
 
 > 中文要点：先讲指标和 sanity check（切 notebook §4.2），再讲主结果、显著性检验、"是不是只因为模型更大"、准确率和覆盖率的取舍，最后三个稳健性检查：抽样指标会改变结论、去掉同日顺序伪影后重训、元数据对冷门商品帮助最大。
 
-**Slide 15: Metrics and a sanity check (~70 s)**
+**Slide 15: Metrics and a sanity check (~75 s)**
 
 Thanks. First, what do we measure? Users see a short list, so we use top-10 metrics over the full catalogue. With 100 random negatives, even a random ranker gets HR at 10 of about 0.1. With full ranking, it gets less than 0.001.
 
 HR and NDCG can disagree: on Beauty, GRU4Rec finds the test item more often than FPMC, but ranks it lower. Users read from the top, so we select on NDCG. We skip AUC, because it rewards changes deep in the list that no user sees.
 
-**▶ click: notebook §4.2** Here is our evaluation code. rank_counts counts the items that score higher than the test item, and the ties, with the user's own items removed. Then expected_metrics gives ties their expected value, so no model gets free credit. **◀ back to the slides**
+**▶ click: notebook §4.2** Here is our evaluation code, two short cells. Cell 1, rank_counts, counts the items that score higher than the test item, and the ties, with the user's own items removed. Cell 2, expected_metrics, gives ties their expected value, so no model gets free credit. **◀ back to the slides**
 
 Sanity check: our popularity baseline under the paper's protocol gives 0.7171 on Steam, versus 0.7172 in the paper, and 0.4005 versus 0.4003 on Beauty. So our protocol matches.
 
